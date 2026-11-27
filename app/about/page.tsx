@@ -84,7 +84,7 @@ export default function AboutPage() {
           body: (
             <Callout>
               We are not affiliated with, paid by or endorsed by J D Wetherspoon plc. No pub, brand or supplier can pay to change what we
-              write. If we ever add advertising or affiliate links, they will be clearly labelled and kept separate from editorial content.
+              write. Advertising displayed on this site is clearly separated from editorial content.
             </Callout>
           ),
         },

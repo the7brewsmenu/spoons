@@ -73,15 +73,20 @@ export default function PrivacyPolicyPage() {
         },
         {
           id: 'cookies',
-          title: 'Cookies',
+          title: 'Cookies and advertising (Google AdSense)',
           body: (
             <>
-              <p>We keep cookies to a minimum. Strictly necessary cookies may be set by our hosting provider to deliver pages securely. Analytics cookies, if used, are only set in line with the Privacy and Electronic Communications Regulations (PECR).</p>
+              <p>
+                We use strictly necessary cookies where needed by our hosting provider to deliver pages securely. We also use{' '}
+                <strong>Google AdSense</strong> to display advertising on this site.
+              </p>
               <List
                 items={[
-                  'No advertising or cross-site tracking cookies are set by us.',
-                  'You can block or delete cookies at any time in your browser settings.',
-                  'Blocking cookies will not stop the menu guides from working.',
+                  'Third-party vendors, including Google, use cookies or device identifiers to serve ads based on a user’s prior visits to this site or other websites.',
+                  'Google’s use of advertising cookies enables it and its partners to serve ads to you based on your visit to this site and/or other sites on the Internet.',
+                  'Where required under UK GDPR and PECR, we ask for your consent before setting analytics or personalised advertising cookies.',
+                  'You may opt out of personalised advertising by visiting Google Ads Settings (adssettings.google.com) or aboutads.info/choices.',
+                  'You can also block or delete cookies at any time in your browser settings without stopping the menu guides from working.',
                 ]}
               />
             </>
@@ -92,10 +97,11 @@ export default function PrivacyPolicyPage() {
           title: 'Who we share data with',
           body: (
             <>
-              <p>We never sell or rent personal data. We only use trusted processors that need data to run the site:</p>
+              <p>We never sell personal data. We only work with trusted third-party providers needed to run and fund the site:</p>
               <List
                 items={[
                   'Hosting and content delivery provider, to serve pages and keep the site secure.',
+                  'Advertising partner (Google AdSense), to display advertisements and measure ad performance in line with your consent choices.',
                   'Analytics provider, to produce aggregated visitor statistics.',
                   'Email provider, to receive and reply to messages.',
                 ]}

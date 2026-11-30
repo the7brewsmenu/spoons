@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Wordmark } from '@/components/wordmark';
+import { CookieSettingsLink } from '@/components/cookie-consent';
 import { getNavData, GUIDE_LINKS, COMPANY_LINKS, LEGAL_LINKS } from '@/lib/nav';
 
 export function SiteFooter() {
@@ -128,6 +129,9 @@ export function SiteFooter() {
                 </Link>
               </li>
             ))}
+            <li>
+              <CookieSettingsLink className="text-white/50" />
+            </li>
           </ul>
         </div>
       </div>

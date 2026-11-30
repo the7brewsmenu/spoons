@@ -105,7 +105,7 @@ export default async function CategoryPage({ params }: { params: Params }) {
   ].filter(Boolean) as { id: string; label: string }[];
 
   return (
-    <main className="pt-24">
+    <div className="pt-24">
       <JsonLd json={faqSchema(faqs)} />
 
       {/* ── Hero band ──────────────────────────────────────────── */}
@@ -327,6 +327,6 @@ export default async function CategoryPage({ params }: { params: Params }) {
           <SourceNote checkedDate="October 2026" correctionHref="/contact" />
         </div>
       </BandSection>
-    </main>
+    </div>
   );
 }

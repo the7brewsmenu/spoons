@@ -44,7 +44,7 @@ export function priceRange(items: MenuItem[]) {
 function position(list: MenuItem[], slug: string, low: string, high: string) {
   const rank = list.findIndex((s) => s.slug === slug) + 1;
   if (rank === 0 || list.length < 2) return undefined;
-  const of = `of the ${list.length} items we track in this section`;
+  const of = `of the ${list.length} items we track`;
   if (rank === 1) return `the ${low} ${of}`;
   if (rank === list.length) return `the ${high} ${of}`;
   return `the ${ordinal(rank)} ${low} ${of}`;

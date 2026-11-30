@@ -73,7 +73,7 @@ export default async function CityPage({ params }: { params: Params }) {
   }
 
   return (
-    <main className="pt-24">
+    <div className="pt-24">
       {faqs.length > 0 && <JsonLd json={faqSchema(faqs)} />}
 
       {/* ── Hero ───────────────────────────────────────────────── */}
@@ -238,6 +238,6 @@ export default async function CityPage({ params }: { params: Params }) {
           <SourceNote checkedDate={cityData.checkedOn} correctionHref="/contact" />
         </div>
       </BandSection>
-    </main>
+    </div>
   );
 }

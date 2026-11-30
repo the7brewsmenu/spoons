@@ -241,9 +241,12 @@
     animation: drift 26s ease-in-out infinite reverse;
   }
 
-  /* Reveal on scroll (Chrome, Edge, Safari 26+) */
+  /* Reveal on scroll (Chrome, Edge, Safari 26+).
+     Use a class-based gate so crawlers/bots always see content. The JS
+     IntersectionObserver or CSS animation only fires when .reveal-ready
+     is on the root element, which is set by client-side JS. */
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    .reveal {
+    .reveal-ready .reveal {
       animation: reveal-in linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 55%;

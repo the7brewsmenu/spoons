@@ -94,7 +94,7 @@ export default function BreakfastTimesPage() {
   ];
 
   return (
-    <main className="pt-24">
+    <div className="pt-24">
       <JsonLd json={faqSchema(faqs)} />
 
       <header className="bg-mist pb-14">
@@ -262,6 +262,6 @@ export default function BreakfastTimesPage() {
           <SourceNote checkedDate="October 2026" correctionHref="/contact" />
         </div>
       </BandSection>
-    </main>
+    </div>
   );
 }

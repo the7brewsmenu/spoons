@@ -85,7 +85,7 @@ export default function PrivacyPolicyPage() {
                   'Third-party vendors, including Google, use cookies or device identifiers to serve ads based on a user’s prior visits to this site or other websites.',
                   'Google’s use of advertising cookies enables it and its partners to serve ads to you based on your visit to this site and/or other sites on the Internet.',
                   'Where required under UK GDPR and PECR, we ask for your consent before setting analytics or personalised advertising cookies.',
-                  'You may opt out of personalised advertising by visiting Google Ads Settings (adssettings.google.com) or aboutads.info/choices.',
+                  <>You may opt out of personalised advertising by visiting <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" className="text-teal underline underline-offset-4">Google Ads Settings</a> or <a href="https://www.aboutads.info/choices" target="_blank" rel="noopener noreferrer" className="text-teal underline underline-offset-4">aboutads.info/choices</a>.</>,
                   'You can also block or delete cookies at any time in your browser settings without stopping the menu guides from working.',
                 ]}
               />
@@ -140,7 +140,7 @@ export default function PrivacyPolicyPage() {
                 ]}
               />
               <p>
-                Email <a href={`mailto:${CONTACT_EMAIL}`} className="text-teal underline underline-offset-4">{CONTACT_EMAIL}</a> to make a request. We respond within one month. If you are unhappy with our reply, you can complain to the Information Commissioner’s Office at ico.org.uk.
+                Email <a href={`mailto:${CONTACT_EMAIL}`} className="text-teal underline underline-offset-4">{CONTACT_EMAIL}</a> to make a request. We respond within one month. If you are unhappy with our reply, you can complain to the Information Commissioner’s Office at <a href="https://ico.org.uk" target="_blank" rel="noopener noreferrer" className="text-teal underline underline-offset-4">ico.org.uk</a>.
               </p>
             </>
           ),

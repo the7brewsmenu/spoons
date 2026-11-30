@@ -56,7 +56,7 @@ export function AuthorByline() {
 
 export function LegalLayout({ slug, eyebrow, title, intro, imageAlt, sections, summary }: LegalLayoutProps) {
   return (
-    <main className="pt-24">
+    <div className="pt-24">
       <header className="bg-mist pb-14">
         <div className="shell">
           <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: title, href: `/${slug}` }]} />
@@ -132,7 +132,7 @@ export function LegalLayout({ slug, eyebrow, title, intro, imageAlt, sections, s
           </div>
         </article>
       </div>
-    </main>
+    </div>
   );
 }
 

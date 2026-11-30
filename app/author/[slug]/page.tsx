@@ -49,7 +49,7 @@ export default async function AuthorPage({ params }: { params: Promise<{ slug: s
   };
 
   return (
-    <main className="pt-24">
+    <div className="pt-24">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <header className="bg-navy-deep pb-16 pt-6 text-white">
         <div className="shell">
@@ -161,6 +161,6 @@ export default async function AuthorPage({ params }: { params: Promise<{ slug: s
           </div>
         </aside>
       </div>
-    </main>
+    </div>
   );
 }

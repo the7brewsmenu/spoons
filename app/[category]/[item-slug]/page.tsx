@@ -154,7 +154,7 @@ export default async function ProductPage({ params }: { params: Params }) {
   }));
 
   return (
-    <main className="pb-20 pt-24">
+    <div className="pb-20 pt-24">
       <JsonLd json={menuItemSchema(item)} />
       <JsonLdRaw json={productSchema(item, categoryName)} />
       <JsonLdRaw json={webPageSchema({
@@ -310,6 +310,6 @@ export default async function ProductPage({ params }: { params: Params }) {
           </div>
         </aside>
       </div>
-    </main>
+    </div>
   );
 }

@@ -123,7 +123,7 @@ export default function NutritionInformationPage() {
   ];
 
   return (
-    <main className="pt-24">
+    <div className="pt-24">
       <JsonLd json={faqSchema(faqs)} />
 
       {/* ── Hero ──────────────────────────────────────────────── */}
@@ -359,6 +359,6 @@ export default function NutritionInformationPage() {
           <SourceNote checkedDate="October 2026" correctionHref="/contact" />
         </div>
       </BandSection>
-    </main>
+    </div>
   );
 }

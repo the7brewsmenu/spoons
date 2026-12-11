@@ -23,6 +23,19 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en-GB" data-scroll-behavior="smooth" className={`${serif.variable} ${sans.variable}`}>
+      <head>
+        <script
+          async
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-TQK7JGTT"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`,
+          }}
+        />
+      </head>
       <body className="flex min-h-screen flex-col">
         <a href="#main-content" className="skip-link">
           Skip to main content

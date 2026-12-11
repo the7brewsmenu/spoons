@@ -1,18 +1,32 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useCallback, useSyncExternalStore } from 'react';
+import Link from 'next/link';
 import Script from 'next/script';
 
 const CONSENT_KEY = 'spoonsmenu_cookie_consent';
+const CONSENT_EVENT = 'spoonsmenu-consent-change';
 const AD_CLIENT = 'ca-pub-9766125201390520';
 
 type ConsentValue = 'granted' | 'denied' | null;
 
-function getStoredConsent(): ConsentValue {
-  if (typeof window === 'undefined') return null;
+function subscribeConsent(callback: () => void) {
+  window.addEventListener('storage', callback);
+  window.addEventListener(CONSENT_EVENT, callback);
+  return () => {
+    window.removeEventListener('storage', callback);
+    window.removeEventListener(CONSENT_EVENT, callback);
+  };
+}
+
+function getConsentSnapshot(): ConsentValue {
   const v = localStorage.getItem(CONSENT_KEY);
   if (v === 'granted' || v === 'denied') return v;
   return null;
+}
+
+function getServerConsentSnapshot(): ConsentValue | 'pending' {
+  return 'pending';
 }
 
 /**
@@ -24,27 +38,20 @@ function getStoredConsent(): ConsentValue {
  * - Provides a way to change the choice later via a "Cookie settings" link.
  */
 export function CookieConsent() {
-  const [consent, setConsent] = useState<ConsentValue>(null);
-  const [showBanner, setShowBanner] = useState(false);
-
-  useEffect(() => {
-    const stored = getStoredConsent();
-    setConsent(stored);
-    if (stored === null) {
-      setShowBanner(true);
-    }
-  }, []);
+  const consent = useSyncExternalStore<ConsentValue | 'pending'>(
+    subscribeConsent,
+    getConsentSnapshot,
+    getServerConsentSnapshot
+  );
 
   const handleAccept = useCallback(() => {
     localStorage.setItem(CONSENT_KEY, 'granted');
-    setConsent('granted');
-    setShowBanner(false);
+    window.dispatchEvent(new Event(CONSENT_EVENT));
   }, []);
 
   const handleReject = useCallback(() => {
     localStorage.setItem(CONSENT_KEY, 'denied');
-    setConsent('denied');
-    setShowBanner(false);
+    window.dispatchEvent(new Event(CONSENT_EVENT));
   }, []);
 
   return (
@@ -58,7 +65,7 @@ export function CookieConsent() {
         />
       )}
 
-      {showBanner && (
+      {consent === null && (
         <div
           role="dialog"
           aria-label="Cookie consent"
@@ -71,12 +78,12 @@ export function CookieConsent() {
                 <strong>Google AdSense</strong>. Third-party vendors, including Google, use
                 cookies to serve ads based on your prior visits. You can accept or reject
                 non-essential cookies below.{' '}
-                <a
+                <Link
                   href="/privacy-policy"
                   className="font-medium text-teal underline underline-offset-4"
                 >
                   Privacy policy
-                </a>
+                </Link>
               </p>
             </div>
             <div className="flex shrink-0 gap-3">
@@ -107,7 +114,7 @@ export function CookieConsent() {
 export function CookieSettingsLink({ className = '' }: { className?: string }) {
   const handleClick = useCallback(() => {
     localStorage.removeItem(CONSENT_KEY);
-    window.location.reload();
+    window.dispatchEvent(new Event(CONSENT_EVENT));
   }, []);
 
   return (

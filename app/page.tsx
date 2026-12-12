@@ -481,7 +481,24 @@ export default function HomePage() {
                 <div className="rounded-[var(--radius-xl)] border border-line bg-cloud p-7">
                   <p className="text-xs font-semibold uppercase tracking-[0.16em] text-teal">{s.time}</p>
                   <h3 className="mt-2 font-display text-xl font-semibold text-ink">{s.label}</h3>
-                  <p className="mt-3 text-[0.95rem] leading-relaxed text-ink/70">{s.text}</p>
+                  <p className="mt-3 text-[0.95rem] leading-relaxed text-ink/70">
+                    {s.text}
+                    {s.label === 'Breakfast' && (
+                      <>
+                        {' '}
+                        If you like comparing morning drinks beyond the usual pub refills, the{' '}
+                        <a
+                          href="https://the7brewsmenu.com/"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-medium text-primary underline underline-offset-2 hover:text-primary-hover"
+                        >
+                          7 brew Coffee Menu
+                        </a>{' '}
+                        is a handy reference for speciality coffees and iced drinks.
+                      </>
+                    )}
+                  </p>
                 </div>
               </li>
             ))}
